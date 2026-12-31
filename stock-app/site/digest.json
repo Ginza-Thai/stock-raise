@@ -1,0 +1,49 @@
+{
+ "date": "2026-12-30",
+ "market": [
+  "Xu hướng chung vẫn là giảm. VN-Index đóng cửa 1.574,46 điểm, tăng nhẹ 0,18% nhờ lực mua cuối phiên nhưng đã mất 5,7% sau 20 phiên. Nếu phiên 31/12 không bù được, đây là lần đầu chỉ số giảm cả bốn tháng cuối năm.",
+  "Dòng tiền còn yếu. Giá trị giao dịch trên HoSE phiên 30/12 khoảng 9.347 tỷ đồng, trong khi lãi suất tiền gửi lớn ở một số ngân hàng lên 9 đến 9,5% một năm. Điểm sáng là khối ngoại mua ròng ba phiên liền, phiên gần nhất 233 tỷ đồng, nhiều nhất ở TCB và VNM.",
+  "Các công ty chứng khoán nhìn khác nhau. VNDIRECT nghiêng về khả năng chỉ số lùi tiếp về 1.490 đến 1.530 điểm trong quý I/2027 rồi mới tạo đáy. VPBankS đặt kịch bản cơ sở ở 1.750 đến 1.850 điểm trong năm 2027.",
+  "Khuyến nghị tham khảo: ưu tiên giữ tiền mặt và chưa vội bắt đáy, vì phần lớn mã VN30 vẫn dưới xu hướng tăng. Theo VNDIRECT, tín hiệu đáng chờ là VN-Index đóng cửa tuần trên 1.600 điểm kèm thanh khoản cải thiện. Nếu mua thử thì đi lệnh nhỏ và giữ đúng mức cắt lỗ."
+ ],
+ "stocks": {
+  "VNM": "Bà Mai Kiều Liên thôi chức Tổng giám đốc từ 21/1/2027. Khối ngoại mua ròng 62 tỷ đồng phiên 30/12. Thay đổi lãnh đạo có thể làm giá biến động mạnh hơn bình thường.",
+  "VHM": "Vinhomes bảo lãnh cho SGC các nghĩa vụ dự kiến hơn 255.600 tỷ đồng trong dự án đường sắt đô thị Hà Nội. Đây là nghĩa vụ rất lớn, nên theo dõi thêm.",
+  "TCB": "Khối ngoại mua ròng mạnh nhất thị trường hai phiên liền: 112 tỷ đồng ngày 29/12 và 106,5 tỷ đồng ngày 30/12. Giá vẫn trong xu hướng giảm.",
+  "VCB": "Khối ngoại mua ròng 104 tỷ đồng ngày 29/12. Ngân hàng vừa công bố kết quả chào bán cổ phiếu riêng lẻ.",
+  "VIC": "Khối ngoại bán ròng nhiều nhất thị trường hai phiên liền: 324 tỷ đồng ngày 29/12 và 56,8 tỷ đồng ngày 30/12.",
+  "STB": "Sacombank bổ nhiệm bà Nguyễn Thị Kiều Anh làm Tổng giám đốc từ 28/12/2026.",
+  "BID": "Niêm yết bổ sung hơn 1,39 tỷ cổ phiếu từ 29/12/2026, lượng cổ phiếu lưu hành tăng lên.",
+  "GAS": "PV GAS khởi công kho cảng khí hóa lỏng hơn 30.000 tỷ đồng."
+ },
+ "market_en": [
+  "The overall trend is still down. The VN-Index closed at 1,574.46, up a slight 0.18% on late buying, but it has lost 5.7% over 20 sessions. Unless the 31 December session makes up the loss, this will be the first time the index has fallen in each of the last four months of a year.",
+  "Money flow remains weak. Turnover on HoSE on 30 December was about 9,347 billion VND, while rates on large deposits at some banks have reached 9 to 9.5% a year. The bright spot is foreign investors, who were net buyers for a third straight session, with 233 billion VND in the latest one, mostly in TCB and VNM.",
+  "Brokers disagree. VNDIRECT leans towards the index slipping further to 1,490 to 1,530 in the first quarter of 2027 before finding a bottom. VPBankS has a base case of 1,750 to 1,850 during 2027.",
+  "Indicative advice: favour holding cash and do not rush to catch the bottom, because most VN30 stocks are still not in an uptrend. According to VNDIRECT, the signal worth waiting for is a weekly VN-Index close above 1,600 with better liquidity. If you do test the market, keep trades small and respect the stop loss."
+ ],
+ "stocks_en": {
+  "VNM": "Ms Mai Kieu Lien will step down as CEO from 21 January 2027. Foreign investors net bought 62 billion VND on 30 December. The leadership change could make the price more volatile than usual.",
+  "VHM": "Vinhomes is guaranteeing SGC's obligations, expected to exceed 255,600 billion VND, in the Hanoi urban railway project. This is a very large obligation and worth following.",
+  "TCB": "The most net bought stock by foreign investors for two straight sessions: 112 billion VND on 29 December and 106.5 billion VND on 30 December. The price is still in a downtrend.",
+  "VCB": "Foreign investors net bought 104 billion VND on 29 December. The bank has just announced the results of its private share placement.",
+  "VIC": "The most net sold stock by foreign investors for two straight sessions: 324 billion VND on 29 December and 56.8 billion VND on 30 December.",
+  "STB": "Sacombank appointed Ms Nguyen Thi Kieu Anh as CEO from 28 December 2026.",
+  "BID": "More than 1.39 billion additional shares were listed from 29 December 2026, increasing the number of shares in circulation.",
+  "GAS": "PV GAS broke ground on a liquefied gas terminal worth more than 30,000 billion VND."
+ },
+ "news_en": {
+  "https://vnexpress.net/msr-duoc-vinh-danh-trong-top-100-sao-vang-dat-viet-2026-5162049.html": "MSR honoured in the Top 100 Vietnam Gold Star Awards 2026",
+  "https://vnexpress.net/hd-securities-chot-danh-sach-co-dong-chia-co-tuc-ty-le-50-5162093.html": "HD Securities sets record date for a 50% dividend",
+  "https://cafef.vn/smc-lan-thu-ba-gia-han-dot-chao-ban-368-trieu-co-phieu-cho-co-dong-188261231073542953.chn": "SMC extends its offering of 36.8 million shares to shareholders for the third time",
+  "https://vnexpress.net/nam-song-gio-cua-nha-dau-tu-5161810.html": "A stormy five years for investors",
+  "https://cafef.vn/doanh-nghiep-nang-luong-kin-tieng-huy-dong-300-ty-dong-trai-phieu-ky-han-7-nam-lai-suat-chi-73-nam-thap-hon-nhom-ngan-hang-188261231074237554.chn": "A low-profile energy company raises 300 billion VND in 7-year bonds at just 7.3% a year, below bank rates",
+  "https://vnexpress.net/gia-vang-the-gioi-tiep-tuc-giam-ve-sat-3-500-usd-5162075.html": "World gold price keeps falling, close to 3,500 USD",
+  "https://cafef.vn/bo-100-trieu-dong-vao-loat-co-phieu-ten-tuoi-tu-cuoi-nam-2025-co-ma-nay-con-53-trieu-co-ma-con-42-trieu-co-ma-chi-hon-20-trieu-dong-188261231010021745.chn": "100 million VND put into well-known stocks at the end of 2025: some are now worth 53 million, some 42 million, some just over 20 million",
+  "https://cafef.vn/ky-luc-buon-lan-dau-xuat-hien-tren-thi-truong-chung-khoan-viet-nam-188261230221256965.chn": "A sad record appears for the first time on Vietnam's stock market",
+  "https://cafef.vn/vndirect-du-bao-thoi-diem-vn-index-tao-day-188261230220528757.chn": "VNDIRECT forecasts when the VN-Index will bottom out",
+  "https://cafef.vn/hd-securities-chot-danh-sach-co-dong-cho-phuong-an-co-tuc-tien-mat-va-co-phieu-thuong-tong-ty-le-50-ngay-truoc-them-niem-yet-188261230224148818.chn": "HD Securities sets record date for cash dividend and bonus shares totalling 50% just before listing",
+  "https://cafef.vn/hung-yen-sap-thanh-tra-6-doanh-nghiep-kinh-doanh-vang-thoi-ky-xem-xet-keo-dai-3-nam-188261230221048379.chn": "Hung Yen to inspect 6 gold traders, covering a 3-year period",
+  "https://cafef.vn/tap-doan-hoa-sen-cua-ong-le-phuoc-vu-muon-mua-lai-toi-da-100-trieu-co-phieu-giam-von-dieu-le-ca-nghin-ty-dong-188261230212446759.chn": "Le Phuoc Vu's Hoa Sen Group wants to buy back up to 100 million shares, cutting charter capital by about a thousand billion VND"
+ }
+}

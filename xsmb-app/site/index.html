@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Xổ số Miền Bắc: thống kê</title>
+<meta name="claude:search" content="Trang thống kê kết quả xổ số Miền Bắc (XSMB) từ năm 2005 đến nay. Xem kết quả từng ngày, bảng lô gan 00 đến 99, chu kỳ lặp lại của từng số, thống kê giải đặc biệt và các dự báo thống kê có kiểm chứng lại trên dữ liệu cũ. Giao diện nền đỏ trắng như tờ vé số, có bảng nhiệt 10x10 và tra cứu từng số. Đổi được giữa tiếng Việt và tiếng Anh.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#1a0d0e);--ink:light-dark(#1b1416,#f6eeee);--mut:light-dark(#6b5e60,#bfaeb0);
+--red:light-dark(#c8102e,#a50d26);--redink:#fff;--gold:light-dark(#f4c430,#f4c430);
+--card:light-dark(#fbf5f5,#26151a);--line:light-dark(#ead9db,#3e262c);--cell:light-dark(#fbf5f5,#26151a);--hot:light-dark(#c8102e,#ff5470)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;font-variant-numeric:tabular-nums}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.wrap{max-width:1240px;margin:0 auto;padding:0 16px}
+header{background:var(--red);color:var(--redink);padding:28px 0 32px}
+h1{font-size:clamp(32px,5vw,50px);line-height:1.05;margin:0 0 8px;font-weight:800}
+header p{margin:0;max-width:68ch;opacity:.92}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px;margin-top:24px}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}}
+.ticket{background:var(--bg);color:var(--ink);border-radius:14px;padding:16px}
+.ticket .top{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:10px}
+.ticket h2{font-size:20px;margin:0;flex:1 1 auto}
+button,select,input{font:inherit;font-size:16px;min-height:44px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);padding:0 12px}
+button{cursor:pointer;font-weight:600}button:hover{border-color:var(--hot)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+table{border-collapse:collapse;width:100%}
+td,th{padding:6px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+th{font-size:14px;color:var(--mut);font-weight:600}
+.res td:first-child{width:3.5em;color:var(--mut);font-weight:600}
+.res .nums{display:flex;flex-wrap:wrap;gap:4px 14px;font-weight:700;font-size:18px}
+.res .db .nums{color:var(--hot);font-size:28px;font-weight:800}
+.nums b{font-weight:800;color:var(--hot)}
+.grid{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:3px;background:var(--bg);border-radius:14px;padding:10px}
+.grid button{min-height:46px;padding:2px 0;border:0;border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;font-size:15px;color:var(--ink)}
+.grid button small{font-size:13px;font-weight:500;opacity:.85}
+.grid button.dark{color:#fff}
+.gridcap{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;font-size:14px;margin:10px 2px 0}
+.scale{display:flex;align-items:center;gap:6px}.scale i{display:inline-block;width:120px;height:10px;border-radius:5px;background:linear-gradient(90deg,var(--cell),var(--hot))}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-weight:600;font-size:15px}
+nav a:hover{background:var(--card)}
+nav .sp{flex:1 0 8px}nav label{flex:none;display:flex;align-items:center;gap:6px;font-size:14px;color:var(--mut)}
+@media(max-width:900px){nav{position:static}}
+section{padding:40px 0 8px}
+h2.sec{font-size:clamp(24px,3.4vw,34px);line-height:1.1;margin:0 0 6px}
+.lead{color:var(--mut);margin:0 0 18px;max-width:75ch}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px}
+.card{background:var(--card);border-radius:14px;padding:16px}
+.card h3{margin:0 0 8px;font-size:18px}
+.bars .r{display:grid;grid-template-columns:3.2em minmax(0,1fr) 5.8em;gap:8px;align-items:center;font-size:15px;padding:3px 0}
+.bars .b{height:14px;border-radius:0 4px 4px 0;background:var(--hot)}
+.bars .r span:last-child{text-align:right}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-width:2.6em;padding:4px 8px;border-radius:8px;background:var(--bg);font-weight:800;font-size:18px;border:1px solid var(--line);cursor:pointer;min-height:44px}
+.pills{display:flex;flex-wrap:wrap;gap:6px}
+.big{font-size:40px;font-weight:800;line-height:1;color:var(--hot)}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.kpis div{background:var(--card);border-radius:12px;padding:12px}
+.kpis b{display:block;font-size:26px;line-height:1.1}
+.kpis span{font-size:14px;color:var(--mut)}
+th.s{cursor:pointer;user-select:none}th.s:hover{color:var(--ink)}
+tr.click{cursor:pointer}tr.click:hover td{background:var(--card)}
+.hl{color:var(--hot);font-weight:700}
+.warn{background:var(--gold);color:#1b1416;border-radius:12px;padding:12px 16px;margin:0 0 18px;max-width:900px}
+#mLo,#mDe{grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr))}
+.meth .rate{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;font-size:15px;margin-top:10px}
+.meth .track{grid-column:1/-1;height:10px;background:var(--bg);border-radius:5px;position:relative}
+.meth .track i{position:absolute;inset:0 auto 0 0;background:var(--hot);border-radius:5px}
+.meth .track u{position:absolute;top:-4px;bottom:-4px;width:2px;background:var(--ink)}
+footer{margin-top:40px;background:var(--red);color:#fff;padding:24px 0;font-size:14px}
+footer a{color:#fff}
+#load{padding:40px 0;font-size:18px}
+.hide{display:none}
+.tbl{max-height:640px;overflow:auto}
+@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal}.stack td:empty{display:none}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<header>
+<div class="wrap">
+<select id="lang" aria-label="Ngôn ngữ / Language" style="float:right;margin-left:12px"><option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option></select><h1 id="title">Xổ số Miền Bắc: số nào đang gan, số nào sắp đến chu kỳ</h1>
+<p id="sub">Thống kê toàn bộ kết quả XSMB từ 01/10/2005. Đang tải dữ liệu…</p>
+<div class="hero">
+<div class="ticket">
+<div class="top">
+<h2 id="rdate">Kết quả</h2>
+<button id="prev" aria-label="Kỳ trước">‹</button>
+<input type="date" id="dpick" aria-label="Chọn ngày">
+<button id="next" aria-label="Kỳ sau">›</button>
+</div>
+<table class="res"><tbody id="rbody"></tbody></table>
+</div>
+<div>
+<div class="grid" id="grid" aria-label="Bảng lô gan 00 đến 99"></div>
+<div class="gridcap"><span>Mỗi ô: số và số kỳ chưa về (lô gan). Bấm một số để tra cứu.</span><span class="scale">ít <i></i> lâu</span></div>
+</div>
+</div>
+</div>
+</header>
+<nav><div class="wrap">
+<a href="#lo-gan">Lô gan</a><a href="#chu-ky">Chu kỳ lặp</a><a href="#de">Giải đặc biệt</a><a href="#lo-to">Lô tô ngày</a><a href="#du-bao">Dự báo thống kê</a><a href="#tra-cuu">Tra cứu số</a>
+<span class="sp"></span>
+<label for="win">Khoảng thống kê <select id="win">
+<option value="0">Toàn bộ từ 2005</option><option value="1826">5 năm gần nhất</option><option value="730">2 năm gần nhất</option><option value="365" selected>1 năm gần nhất</option><option value="180">6 tháng gần nhất</option>
+</select></label>
+</div></nav>
+<main class="wrap">
+<div id="load">Đang tải dữ liệu kết quả: <span id="prog">0 KB</span></div>
+<div id="app" class="hide">
+
+<section id="lo-gan">
+<h2 class="sec" id="ganTitle">Lô gan</h2>
+<p class="lead">Lô là 2 số cuối của cả 27 giải mỗi ngày. "Gan" là số kỳ quay liên tiếp một số chưa về. So sánh với mức gan dài nhất từng có và chu kỳ trung bình để biết số đó đang "lì" đến mức nào. Đếm theo kỳ quay (các ngày nghỉ Tết không tính).</p>
+<div class="kpis" id="ganK"></div>
+<div class="scroll"><table class="stack"><thead><tr><th>Số</th><th>Gan hiện tại</th><th>Gan dài nhất</th><th>Chu kỳ TB</th><th>Gấp mấy lần TB</th><th>Lần cuối về</th></tr></thead><tbody id="ganT"></tbody></table></div>
+</section>
+
+<section id="chu-ky">
+<h2 class="sec">Chu kỳ lặp lại của từng số</h2>
+<p class="lead">Với mỗi số 00 đến 99: bao nhiêu kỳ thì về lại một lần (trung bình và trung vị), khoảng cách dài nhất, và số nháy. Bấm tiêu đề cột để sắp xếp, bấm một dòng để tra cứu số đó. Về lý thuyết mỗi số về trong khoảng 23,8% số ngày, tức chu kỳ trung bình khoảng 4,2 kỳ.</p>
+<div class="tbl scroll"><table class="stack" id="cyc"><thead><tr>
+<th class="s" data-k="n">Số</th><th class="s" data-k="days">Số ngày về</th><th class="s" data-k="hits">Số nháy</th><th class="s" data-k="mean">Chu kỳ TB</th><th class="s" data-k="med">Trung vị</th><th class="s" data-k="max">Dài nhất</th><th class="s" data-k="cur">Gan hiện tại</th><th class="s" data-k="ratio">Gan / TB</th>
+</tr></thead><tbody id="cycT"></tbody></table></div>
+</section>
+
+<section id="de">
+<h2 class="sec" id="deTitle">Giải đặc biệt (2 số cuối)</h2>
+<p class="lead">Mỗi ngày chỉ có 1 cặp 2 số cuối của giải đặc biệt, nên xác suất mỗi số chỉ 1%/ngày và chu kỳ trung bình khoảng 100 kỳ.</p>
+<div class="cols">
+<div class="card"><h3>Đề gan lâu nhất</h3><div class="bars" id="deGan"></div></div>
+<div class="card"><h3>Đầu (chữ số hàng chục) gan</h3><div class="bars" id="deDau"></div></div>
+<div class="card"><h3>Đuôi (chữ số hàng đơn vị) gan</h3><div class="bars" id="deDuoi"></div></div>
+<div class="card"><h3>Đề về nhiều nhất trong khoảng thống kê</h3><div class="bars" id="deHot"></div></div>
+</div>
+</section>
+
+<section id="lo-to">
+<h2 class="sec" id="ltTitle">Lô tô theo đầu, đuôi</h2>
+<p class="lead">Bảng lô tô của ngày đang chọn ở đầu trang, xếp theo chữ số đầu và chữ số đuôi. Số in đậm đỏ là số về từ 2 nháy trở lên.</p>
+<div class="cols">
+<div class="card"><table><thead><tr><th>Đầu</th><th>Lô tô</th></tr></thead><tbody id="ltDau"></tbody></table></div>
+<div class="card"><table><thead><tr><th>Đuôi</th><th>Lô tô</th></tr></thead><tbody id="ltDuoi"></tbody></table></div>
+</div>
+</section>
+
+<section id="du-bao">
+<h2 class="sec" id="dbTitle">Dự báo thống kê cho kỳ tới</h2>
+<div class="warn"><b>Lưu ý trung thực:</b> xổ số là ngẫu nhiên, kết quả các kỳ trước không làm thay đổi xác suất kỳ sau. Mỗi phương pháp dưới đây chọn 10 số theo một quy tắc thống kê, rồi được chạy thử lại trên 365 kỳ gần nhất (chỉ dùng dữ liệu có trước mỗi kỳ). Nếu tỷ lệ trúng sát mức chọn ngẫu nhiên, nghĩa là quy tắc đó không có lợi thế thật. Chỉ nên xem để tham khảo, không nên dựa vào để đặt tiền.</div>
+<h3>Lô (2 số cuối của 27 giải)</h3>
+<div class="cols" id="mLo"></div>
+<h3 style="margin-top:28px">Giải đặc biệt (2 số cuối)</h3>
+<div class="cols" id="mDe"></div>
+</section>
+
+<section id="tra-cuu">
+<h2 class="sec">Tra cứu một số</h2>
+<p class="lead">Nhập một số từ 00 đến 99, hoặc bấm vào bảng ở đầu trang.</p>
+<div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px">
+<input id="q" inputmode="numeric" maxlength="2" placeholder="VD: 27" aria-label="Số cần tra" style="width:8em">
+<button id="qb">Tra cứu</button>
+</div>
+<div id="qr"></div>
+</section>
+</div>
+</main>
+<footer><div class="wrap" id="foot">Nguồn dữ liệu: bộ dữ liệu mở <a href="https://github.com/khiemdoan/vietnam-lottery-xsmb-analysis">vietnam-lottery-xsmb-analysis</a> (tự thu thập kết quả XSMB hằng ngày), đã đối chiếu với xoso.com.vn. Trang chỉ phục vụ mục đích thống kê, tham khảo.</div></footer>
+
+<script src="lang.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i);
+const PR=['ĐB','G1','G2','G2','G3','G3','G3','G3','G3','G3','G4','G4','G4','G4','G5','G5','G5','G5','G5','G5','G6','G6','G6','G7','G7','G7','G7'];
+const PRN=['ĐB','G1','G2','G3','G4','G5','G6','G7'];
+const p2=n=>String(n).padStart(2,'0');
+const fmt=s=>{if(window.I18N)return I18N.date(s);const[y,m,d]=s.split('-');return d+'/'+m+'/'+y};
+const DOW=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
+const dow=s=>{const[y,m,d]=s.split('-').map(Number);return DOW[new Date(Date.UTC(y,m-1,d)).getUTCDay()]};
+const f1=x=>isFinite(x)?x.toLocaleString(window.I18N?.loc||'vi-VN',{maximumFractionDigits:1,minimumFractionDigits:1}):'–';
+const pct=x=>(x*100).toLocaleString(window.I18N?.loc||'vi-VN',{maximumFractionDigits:1,minimumFractionDigits:1})+'%';
+document.querySelectorAll('#cyc th').forEach(th=>th.dataset.t=th.textContent);
+let D=[],N=0,cur=0,occ=[],cnt=[],deOcc=[],win=365,sortK='cur',sortD=-1;
+
+async function load(){
+  const r=await fetch('xsmb.csv');
+  if(!r.ok)throw new Error('HTTP '+r.status);
+  const rd=r.body.getReader(),dec=new TextDecoder();let txt='',got=0;
+  for(;;){const{done,value}=await rd.read();if(done)break;got+=value.length;txt+=dec.decode(value,{stream:true});$('prog').textContent=Math.round(got/1024).toLocaleString(window.I18N?.loc||'vi-VN')+' KB'}
+  txt+=dec.decode();
+  for(const line of txt.split('\n')){
+    const f=line.trim().split(',');
+    if(f.length!==28||!/^\d{4}-\d\d-\d\d$/.test(f[0])||!f.slice(1).every(x=>/^\d{2,5}$/.test(x)))continue;
+    const v=f.slice(1);D.push({d:f[0],v,l:v.map(x=>+x.slice(-2))});
+  }
+  N=D.length;
+  for(let n=0;n<100;n++){occ.push([]);deOcc.push([])}
+  cnt=D.map(x=>{const c=new Uint8Array(100);x.l.forEach(n=>c[n]++);return c});
+  D.forEach((x,i)=>{for(let n=0;n<100;n++)if(cnt[i][n])occ[n].push(i);deOcc[x.l[0]].push(i)});
+}
+
+function stats(list,s){
+  // list: sorted day indices; s: window start index
+  const w=list.filter(i=>i>=s);const last=list.length?list[list.length-1]:-1;
+  const g=[];for(let k=1;k<w.length;k++)g.push(w[k]-w[k-1]);
+  const curG=last<0?N:N-1-last;
+  const sg=[...g].sort((a,b)=>a-b);
+  const mean=g.length?g.reduce((a,b)=>a+b,0)/g.length:NaN;
+  const med=sg.length?(sg.length%2?sg[sg.length>>1]:(sg[sg.length/2-1]+sg[sg.length/2])/2):NaN;
+  const max=Math.max(curG,...(g.length?g:[0]),w.length?w[0]-s:N-s);
+  return{days:w.length,gaps:g,mean,med,max,cur:curG,last,ratio:curG/mean};
+}
+const wStart=()=>win?Math.max(0,N-win):0;
+const winName=()=>$('win').selectedOptions[0].textContent.toLowerCase();
+
+function renderResult(){
+  const x=D[cur];
+  $('rdate').textContent=dow(x.d)+', '+fmt(x.d);
+  $('dpick').value=x.d;
+  const groups=[[0,1],[1,2],[2,4],[4,10],[10,14],[14,20],[20,23],[23,27]];
+  $('rbody').innerHTML=groups.map(([a,b],k)=>`<tr class="${k?'':'db'}"><td>${PRN[k]}</td><td><div class="nums">${x.v.slice(a,b).map(s=>`<span>${s.slice(0,-2)}<b>${s.slice(-2)}</b></span>`).join('')}</div></td></tr>`).join('');
+  $('prev').disabled=cur===0;$('next').disabled=cur===N-1;
+  // lo to dau/duoi
+  const ls=[...x.l].sort((a,b)=>a-b),c=cnt[cur];
+  const cell=n=>c[n]>1?`<span class="hl">${p2(n)}${c[n]>2?' ×'+c[n]:''}</span>`:p2(n);
+  const uniq=[...new Set(ls)];
+  $('ltTitle').textContent='Lô tô ngày '+fmt(x.d)+' theo đầu, đuôi';
+  $('ltDau').innerHTML=[...Array(10)].map((_,d)=>`<tr><td><b>${d}</b></td><td>${uniq.filter(n=>Math.floor(n/10)===d).map(cell).join(', ')||'<span style="color:var(--mut)">trống</span>'}</td></tr>`).join('');
+  $('ltDuoi').innerHTML=[...Array(10)].map((_,d)=>`<tr><td><b>${d}</b></td><td>${uniq.filter(n=>n%10===d).map(cell).join(', ')||'<span style="color:var(--mut)">trống</span>'}</td></tr>`).join('');
+}
+
+function renderGrid(){
+  const g=[...Array(100)].map((_,n)=>N-1-occ[n][occ[n].length-1]);
+  const mx=Math.max(...g,1);
+  $('grid').innerHTML=g.map((v,n)=>{const p=Math.round(Math.min(1,v/Math.max(mx,15))*100);return `<button data-n="${n}" title="${p2(n)}: ${v} kỳ chưa về" class="${p>55?'dark':''}" style="background:color-mix(in oklab,var(--hot) ${p}%,var(--cell))"><b>${p2(n)}</b><small>${v}</small></button>`}).join('');
+}
+
+function renderGan(){
+  const s=wStart();
+  const rows=[...Array(100)].map((_,n)=>({n,...stats(occ[n],s)})).sort((a,b)=>b.cur-a.cur||b.ratio-a.ratio);
+  $('ganTitle').textContent='Lô gan: '+p2(rows[0].n)+' đã '+rows[0].cur+' kỳ chưa về';
+  const zero=rows.filter(r=>r.cur===0).length;
+  const over=rows.filter(r=>r.cur>=10).length;
+  $('ganK').innerHTML=`<div><b>${p2(rows[0].n)}</b><span>Lô gan nhất, ${rows[0].cur} kỳ</span></div><div><b>${zero}</b><span>Số đã về kỳ gần nhất (${fmt(D[N-1].d)})</span></div><div><b>${100-zero}</b><span>Số chưa về kỳ gần nhất</span></div><div><b>${over}</b><span>Số gan từ 10 kỳ trở lên</span></div>`;
+  $('ganT').innerHTML=rows.slice(0,25).map(r=>`<tr class="click" data-n="${r.n}"><td><b>${p2(r.n)}</b></td><td class="${r.cur>=r.max?'hl':''}">${r.cur} kỳ${r.cur>=r.max?' (kỷ lục)':''}</td><td>${r.max} kỳ</td><td>${f1(r.mean)} kỳ</td><td>${f1(r.ratio)} lần</td><td>${fmt(D[r.last].d)}</td></tr>`).join('');
+}
+
+let cycRows=[];
+function renderCyc(){
+  const s=wStart();
+  cycRows=[...Array(100)].map((_,n)=>{const st=stats(occ[n],s);let hits=0;for(const i of occ[n])if(i>=s)hits+=cnt[i][n];return{n,hits,...st}});
+  drawCyc();
+}
+function drawCyc(){
+  const r=[...cycRows].sort((a,b)=>((a[sortK]??0)-(b[sortK]??0))*sortD||a.n-b.n);
+  document.querySelectorAll('#cyc th').forEach(th=>{th.ariaSort=th.dataset.k===sortK?(sortD>0?'ascending':'descending'):'none';th.textContent=th.dataset.t+(th.dataset.k===sortK?(sortD>0?' ▲':' ▼'):'')});
+  $('cycT').innerHTML=r.map(x=>`<tr class="click" data-n="${x.n}"><td><b>${p2(x.n)}</b></td><td>${x.days}</td><td>${x.hits}</td><td>${f1(x.mean)}</td><td>${f1(x.med)}</td><td>${x.max}</td><td class="${x.ratio>=3?'hl':''}">${x.cur}</td><td>${f1(x.ratio)}</td></tr>`).join('');
+}
+
+function bars(el,items,unit){
+  const mx=Math.max(...items.map(i=>i.v),1);
+  $(el).innerHTML=items.map(i=>`<div class="r"><b>${i.k}</b><div class="b" style="width:${Math.max(2,i.v/mx*100)}%"></div><span>${i.v} ${unit}</span></div>`).join('');
+}
+function renderDe(){
+  const s=wStart();
+  const g=[...Array(100)].map((_,n)=>({k:p2(n),v:stats(deOcc[n],s).cur})).sort((a,b)=>b.v-a.v);
+  $('deTitle').textContent='Giải đặc biệt: kỳ gần nhất về '+D[N-1].v[0]+', đề gan nhất là '+g[0].k+' ('+g[0].v+' kỳ)';
+  bars('deGan',g.slice(0,10),'kỳ');
+  const lastBy=f=>[...Array(10)].map((_,d)=>{let i=N-1;while(i>=0&&f(D[i].l[0])!==d)i--;return{k:String(d),v:N-1-i}}).sort((a,b)=>b.v-a.v);
+  bars('deDau',lastBy(n=>Math.floor(n/10)),'kỳ');
+  bars('deDuoi',lastBy(n=>n%10),'kỳ');
+  const h=[...Array(100)].map((_,n)=>({k:p2(n),v:deOcc[n].filter(i=>i>=s).length})).sort((a,b)=>b.v-a.v);
+  bars('deHot',h.slice(0,10),'lần');
+}
+
+// backtest: sets[t] = numbers that appeared on day t
+function backtest(sets,hotWin,T){
+  const last=new Int32Array(100).fill(-1),first=new Int32Array(100).fill(-1),c=new Int32Array(100);
+  const hw=[];const hot=new Int32Array(100);
+  const methods=[
+    {id:'hot',name:'Số nóng',desc:`Về nhiều nhất trong ${hotWin} kỳ gần nhất.`,score:(n,t)=>hot[n]*1000-(t-last[n])},
+    {id:'gan',name:'Lô gan',desc:'Lâu chưa về nhất (gan dài nhất).',score:(n,t)=>t-last[n]},
+    {id:'over',name:'Quá chu kỳ',desc:'Gan hiện tại vượt chu kỳ trung bình của chính số đó nhiều nhất.',score:(n,t)=>(t-last[n])/((last[n]-first[n])/Math.max(1,c[n]-1)||1)},
+    {id:'due',name:'Đến hạn chu kỳ',desc:'Gan hiện tại sát với chu kỳ trung bình nhất (đúng "hẹn" quay lại).',score:(n,t)=>-Math.abs((t-last[n])-((last[n]-first[n])/Math.max(1,c[n]-1)))+hot[n]*1e-3}
+  ];
+  const res=methods.map(m=>({...m,hits:0,days:0}));let base=0,bd=0;
+  const pick=(m,t)=>[...Array(100).keys()].map(n=>[n,m.score(n,t)]).sort((a,b)=>b[1]-a[1]||a[0]-b[0]).slice(0,10).map(x=>x[0]);
+  for(let t=0;t<=sets.length;t++){
+    if(t>=sets.length-T){
+      if(t===sets.length){res.forEach((r,k)=>r.picks=pick(methods[k],t));break}
+      const S=new Set(sets[t]);
+      res.forEach((r,k)=>{r.hits+=pick(methods[k],t).filter(n=>S.has(n)).length;r.days++});
+      base+=S.size/100;bd++;
+    }
+    for(const n of new Set(sets[t])){if(first[n]<0)first[n]=t;last[n]=t;c[n]++;hot[n]++}
+    hw.push(sets[t]);if(hw.length>hotWin)for(const n of new Set(hw.shift()))hot[n]--;
+  }
+  return{res,base:base/bd};
+}
+function renderMethods(el,bt,dataLast){
+  const best=[...bt.res].sort((a,b)=>b.hits/b.days-a.hits/a.days)[0];
+  $(el).innerHTML=bt.res.map(r=>{const rate=r.hits/r.days/10,mx=Math.max(bt.base*2,rate*1.2);return `<div class="card meth"><h3>${r.name}${r===best?' <span class="hl">(tốt nhất 365 kỳ qua)</span>':''}</h3><div style="color:var(--mut);font-size:15px;margin-bottom:8px">${r.desc}</div><div class="pills">${r.picks.map(n=>`<button class="pill" data-n="${n}">${p2(n)}</button>`).join('')}</div><div class="rate"><span>Chạy thử 365 kỳ: trúng ${pct(rate)} số chọn</span><b>${(()=>{const d=Math.round((rate-bt.base)*1000)/10;return (d>0?'+':'')+d.toLocaleString(window.I18N?.loc||'vi-VN')})()} điểm %</b><div class="track" title="Vạch đen: mức ngẫu nhiên ${pct(bt.base)}"><i style="width:${rate/mx*100}%"></i><u style="left:${bt.base/mx*100}%"></u></div><span style="color:var(--mut);font-size:14px;grid-column:1/-1">Vạch đen là mức chọn ngẫu nhiên: ${pct(bt.base)}</span></div></div>`}).join('');
+}
+function renderForecast(){
+  const nextName='Dự báo thống kê cho kỳ sau ngày '+fmt(D[N-1].d);
+  $('dbTitle').textContent=nextName;
+  const lo=backtest(D.map(x=>x.l),30,365);
+  renderMethods('mLo',lo);
+  const de=backtest(D.map(x=>[x.l[0]]),100,365);
+  renderMethods('mDe',de);
+}
+
+function lookup(n){
+  if(!(n>=0&&n<100))return;
+  $('q').value=p2(n);
+  const s=wStart(),st=stats(occ[n],s),all=stats(occ[n],0),de=stats(deOcc[n],0);
+  let hits=0;for(const i of occ[n])if(i>=s)hits+=cnt[i][n];
+  const bins=[[0,0,'1 kỳ'],[2,2,'2'],[3,3,'3'],[4,4,'4'],[5,6,'5–6'],[7,9,'7–9'],[10,14,'10–14'],[15,19,'15–19'],[20,1e9,'20+']];
+  bins[0]=[1,1,'1'];
+  const hb=bins.map(([a,b,k])=>({k,v:st.gaps.filter(g=>g>=a&&g<=b).length}));
+  const recent=occ[n].slice(-12).reverse().map(i=>{const pz=[...new Set(D[i].l.map((v,k)=>v===n?PR[k]:null).filter(Boolean))];return `<tr><td>${fmt(D[i].d)}</td><td>${pz.join(', ')}</td><td>${cnt[i][n]}</td></tr>`}).join('');
+  $('qr').innerHTML=`<div class="kpis"><div><span>Số</span><b class="big">${p2(n)}</b></div><div><b>${st.cur} kỳ</b><span>Gan hiện tại (dài nhất ${st.max} kỳ trong ${winName()}, ${all.max} kỳ từ 2005)</span></div><div><b>${f1(st.mean)} kỳ</b><span>Chu kỳ trung bình, trung vị ${f1(st.med)}</span></div><div><b>${st.days} ngày</b><span>Số ngày về trong ${winName()} (${hits} nháy)</span></div><div><b>${de.cur} kỳ</b><span>Chưa về giải đặc biệt (đã về ĐB ${deOcc[n].length} lần từ 2005)</span></div></div>
+  <div class="cols"><div class="card"><h3>Khoảng cách giữa 2 lần về (${winName()})</h3><div class="bars">${(()=>{const mx=Math.max(...hb.map(i=>i.v),1);return hb.map(i=>`<div class="r"><b>${i.k}</b><div class="b" style="width:${Math.max(2,i.v/mx*100)}%"></div><span>${i.v} lần</span></div>`).join('')})()}</div><div style="color:var(--mut);font-size:14px;margin-top:8px">Đơn vị: số kỳ. "1" nghĩa là về 2 ngày liền nhau.</div></div>
+  <div class="card"><h3>12 lần về gần nhất</h3><table><thead><tr><th>Ngày</th><th>Giải</th><th>Nháy</th></tr></thead><tbody>${recent}</tbody></table></div></div>`;
+}
+
+function renderWin(){renderGan();renderCyc();renderDe();if($('q').value)lookup(+$('q').value)}
+
+function bind(){
+  $('prev').onclick=()=>{if(cur>0){cur--;renderResult()}};
+  $('next').onclick=()=>{if(cur<N-1){cur++;renderResult()}};
+  $('dpick').min=D[0].d;$('dpick').max=D[N-1].d;
+  $('dpick').onchange=e=>{const v=e.target.value;if(!v)return;let i=D.findIndex(x=>x.d>=v);if(i<0)i=N-1;cur=i;renderResult()};
+  $('win').onchange=e=>{win=+e.target.value;try{localStorage.setItem('xsmb-win',win)}catch{}renderWin()};
+  document.addEventListener('click',e=>{const b=e.target.closest('[data-n]');if(b&&!b.closest('thead')){lookup(+b.dataset.n);$('tra-cuu').scrollIntoView()}});
+  document.querySelectorAll('#cyc th.s').forEach(th=>th.onclick=()=>{const k=th.dataset.k;if(sortK===k)sortD=-sortD;else{sortK=k;sortD=k==='n'?1:-1}drawCyc()});
+  const go=()=>{const v=$('q').value.trim();if(/^\d{1,2}$/.test(v))lookup(+v)};
+  $('qb').onclick=go;$('q').onkeydown=e=>{if(e.key==='Enter')go()};
+  addEventListener('claude:export',e=>e.detail.setRows('#cyc',[...cycRows].sort((a,b)=>a.n-b.n).map(x=>({'Số':p2(x.n),'Số ngày về':x.days,'Số nháy':x.hits,'Chu kỳ TB':f1(x.mean),'Trung vị':f1(x.med),'Dài nhất':x.max,'Gan hiện tại':x.cur}))));
+}
+
+load().then(()=>{
+  try{const w=localStorage.getItem('xsmb-win');if(w!==null&&[...$('win').options].some(o=>o.value===w)){$('win').value=w;win=+w}}catch{}
+  cur=N-1;
+  const sub=()=>$('sub').textContent=`${N.toLocaleString(window.I18N?.loc||'vi-VN')} kỳ quay từ ${fmt(D[0].d)} đến ${fmt(D[N-1].d)}. Kết quả mới được cập nhật mỗi tối sau giờ quay (18h15).`;
+  $('load').classList.add('hide');$('app').classList.remove('hide');
+  sub();bind();renderResult();renderGrid();renderWin();renderForecast();
+  window.I18N?.on(()=>{sub();renderResult();renderGrid();renderWin();renderForecast()});
+}).catch(err=>{$('load').textContent='Không tải được dữ liệu: '+err.message});
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('#q').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>

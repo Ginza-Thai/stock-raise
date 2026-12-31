@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stock raise</title>
+<meta name="claude:search" content="App Stock raise gộp hai công cụ trong một trang: theo dõi cổ phiếu trên sàn HOSE và thống kê kết quả xổ số Miền Bắc. Bấm hai nút ở đầu trang để chuyển qua lại, và danh sách sổ xuống để đổi giữa tiếng Việt và tiếng Anh. Thanh đầu trang nền tím đen, mỗi mục hiển thị trực tiếp một app riêng.">
+<link rel="icon" href="data:,">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600&family=Inter:wght@500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;min-width:0}
+body{margin:0;color-scheme:dark;background:#1a0f1f;color:#fff;font:16px/1.4 Inter,system-ui,sans-serif;display:flex;flex-direction:column;height:100vh;height:100dvh;overflow:hidden}
+header{display:flex;align-items:center;gap:8px 24px;padding:8px 16px;border-bottom:1px solid #443349;flex:none}
+h1{font:600 24px/1 "Inter Tight",Inter,sans-serif;margin:0;white-space:nowrap}
+[role=tablist]{display:flex;gap:4px;margin-left:auto}
+button{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 16px;border:0;border-radius:8px;background:none;color:#c3b3ca;cursor:pointer;white-space:nowrap}
+#lang{font:500 16px Inter,system-ui,sans-serif;min-height:44px;padding:0 8px;color:#fff;background:#271a2e;border:1px solid #443349;border-radius:8px;cursor:pointer}button:hover{color:#fff}button[aria-selected=true]{background:#ff8fa3;color:#1a0f1f}
+:focus-visible{outline:2px solid #ff8fa3;outline-offset:2px}
+main{flex:1;min-height:0;position:relative}
+main>div{position:absolute;inset:0;height:100%;width:100%}main>div[hidden]{display:none}
+main a{display:block;margin:48px auto;width:max-content;max-width:90%;color:#fff}
+@media(max-width:560px){header{flex-wrap:wrap;padding:8px 12px;gap:4px 8px}h1{font-size:20px;flex:1}[role=tablist]{order:3;width:100%;margin:0}[role=tab]{flex:1}}
+</style></head><body>
+<header><h1>Stock raise</h1><div role="tablist" aria-label="Chọn mục">
+<button role="tab" id="t-ck" data-k="chung-khoan" aria-controls="p-ck">Chứng khoán</button>
+<button role="tab" id="t-xs" data-k="xo-so" aria-controls="p-xs">Xổ số</button></div><select id="lang" aria-label="Ngôn ngữ / Language"><option value="vi" lang="vi">Tiếng Việt</option><option value="en" lang="en">English</option></select></header>
+<main>
+<div id="p-ck" role="tabpanel" aria-labelledby="t-ck" title="Theo dõi cổ phiếu HOSE"><a href="https://claude.ai/artifact/FBNGnfcQbDzXgAty9kptDz">Mở app Theo dõi cổ phiếu HOSE</a></div>
+<div id="p-xs" role="tabpanel" aria-labelledby="t-xs" title="Xổ số Miền Bắc" hidden><a href="https://claude.ai/artifact/WsmrpdwuC9TgUU2sMxnAQz">Mở app Xổ số Miền Bắc</a></div>
+</main>
+<script type="module">
+const T={'chung-khoan':['ck','https://claude.ai/artifact/FBNGnfcQbDzXgAty9kptDz','dark'],'xo-so':['xs','https://claude.ai/artifact/WsmrpdwuC9TgUU2sMxnAQz']},done={},H={},$=i=>document.getElementById(i);
+const W={vi:{'t-ck':'Chứng khoán','t-xs':'Xổ số'},en:{'t-ck':'Stocks','t-xs':'Lottery'}};
+let lang='vi';try{if(localStorage.getItem('lang')==='en')lang='en'}catch{}
+const call=k=>({server:'Artifacts',tool:'render_artifact',input:{slug:T[k][1],input:{lang}},...(T[k][2]?{theme:T[k][2]}:{})});
+function words(){document.documentElement.lang=lang;for(const i of['t-ck','t-xs'])$(i).textContent=W[lang][i];$('lang').value=lang}
+$('lang').addEventListener('change',e=>{lang=e.target.value;try{localStorage.setItem('lang',lang)}catch{}words();for(const k in H)H[k]?.update?.(call(k))});
+async function show(k){
+  if(!T[k])k='chung-khoan';
+  for(const[n,[i]]of Object.entries(T)){$('p-'+i).hidden=n!==k;$('t-'+i).setAttribute('aria-selected',n===k);$('t-'+i).tabIndex=n===k?0:-1}
+  if(done[k])return;done[k]=1;                     // mỗi app chỉ nạp khi mở mục lần đầu
+  const i=T[k][0];
+  try{const embed=await window.claude?.use?.('embed');const l=lang;H[k]=await embed?.render?.($('p-'+i),call(k));if(l!==lang)H[k]?.update?.(call(k))}catch(e){done[k]=0;console.error(e)}
+}
+for(const b of document.querySelectorAll('[role=tab]')){
+  b.addEventListener('click',()=>{history.replaceState(null,'','#'+b.dataset.k);show(b.dataset.k)});
+  b.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){const o=$(b.id==='t-ck'?'t-xs':'t-ck');o.focus();o.click()}})}
+addEventListener('hashchange',()=>show(location.hash.slice(1)));
+words();show(location.hash.slice(1));
+</script></body></html>

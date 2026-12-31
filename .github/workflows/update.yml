@@ -1,0 +1,27 @@
+name: Cap nhat Stock raise
+on:
+  schedule:
+    - cron: '20 9 * * 1-5'    # 16:20 giờ Việt Nam, sau phiên
+    - cron: '50 14 * * *'     # 21:50 giờ Việt Nam, sau khi có kết quả xổ số
+  workflow_dispatch:
+permissions: {contents: write, pages: write, id-token: write}
+concurrency: {group: pages, cancel-in-progress: false}
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    environment: {name: github-pages, url: '${{ steps.d.outputs.page_url }}'}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/cache@v4
+        with: {path: work, key: 'px-${{ github.run_id }}', restore-keys: px-}
+      - run: sh stock-raise-app/update.sh "$PWD" "$PWD/work" "$PWD/public"
+      - name: Luu danh sach ma, co tuc, xo so
+        run: |
+          git config user.name github-actions; git config user.email github-actions@users.noreply.github.com
+          git add stock-app/watchlist.csv stock-app/div_raw.json xsmb-app/site/xsmb.csv
+          git diff --cached --quiet || { git commit -qm "Du lieu moi"; git push; }
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: public}
+      - id: d
+        uses: actions/deploy-pages@v4
